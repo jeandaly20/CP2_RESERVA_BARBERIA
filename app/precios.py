@@ -7,4 +7,4 @@ def calcular_total(precio, cupon=None, descuentos_activos=False):
     if not descuentos_activos or not cupon:
         return round(precio, 2)
     porcentaje = CUPONES.get(cupon.upper(), 0)
-    return round(precio * (1 + porcentaje), 2)
+    return round(precio * (1 - porcentaje), 2)
