@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.1.0]
+### Agregado
+- Variante **Premium** (`config/variantes/premium.json`).
+- Reportes estadísticos (`/api/reportes`).
+- Descuentos con cupones en las reservas.
+- Exportación de reservas a CSV (`/api/reportes/exportar`).
+- Pipeline construye, prueba y despliega ambas variantes (matriz).
+
 ## [1.0.0]
 ### Agregado
 - Base común: login, servicios, clientes y reservas.
