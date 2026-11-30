@@ -1,0 +1,13 @@
+{
+  "variante": "premium",
+  "nombre": "Barbería Premium",
+  "features": {
+    "login": true,
+    "servicios": true,
+    "reservas": true,
+    "clientes": true,
+    "reportes": true,
+    "descuentos": true,
+    "exportacion": true
+  }
+}
