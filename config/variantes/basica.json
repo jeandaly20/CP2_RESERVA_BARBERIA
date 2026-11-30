@@ -1,0 +1,13 @@
+{
+  "variante": "basica",
+  "nombre": "Barbería Básica",
+  "features": {
+    "login": true,
+    "servicios": true,
+    "reservas": true,
+    "clientes": true,
+    "reportes": false,
+    "descuentos": false,
+    "exportacion": false
+  }
+}
