@@ -1,0 +1,18 @@
+# Dos servicios en Render a partir del MISMO repositorio.
+# Lo único que cambia entre ellos es la variable APP_VARIANT.
+# autoDeploy: false -> Render no despliega solo; lo hace GitHub Actions
+# a través del deploy hook, y únicamente cuando las pruebas pasaron.
+services:
+  - type: web
+    name: reservas-barberia-basica
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app
+    autoDeploy: false
+    envVars:
+      - key: APP_VARIANT
+        value: basica
+      - key: PYTHON_VERSION
+        value: 3.12.7
+
