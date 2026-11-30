@@ -16,3 +16,15 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.7
 
+  - type: web
+    name: reservas-barberia-premium
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app
+    autoDeploy: false
+    envVars:
+      - key: APP_VARIANT
+        value: premium
+      - key: PYTHON_VERSION
+        value: 3.12.7

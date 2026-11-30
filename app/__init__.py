@@ -1,11 +1,14 @@
 """Sistema de Reservas de Barbería: una sola base de código, dos variantes."""
-from flask import Flask, jsonify, render_template_string, request
+import csv
+import io
+
+from flask import Flask, Response, jsonify, render_template_string, request
 
 from .datos import SERVICIOS, USUARIOS, nuevo_estado
 from .features import activa, cargar_variante
 from .precios import calcular_total
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 PAGINA = """<!doctype html><html lang="es"><head><meta charset="utf-8">
 <title>{{ cfg.nombre }}</title>
@@ -77,5 +80,23 @@ def create_app(variante=None):
             estado["reservas"].append(reserva)
             return jsonify(reserva), 201
         return jsonify(estado["reservas"])
+
+    # ---------- Características opcionales (solo si la variante las activa) ----------
+    if activa(cfg, "reportes"):
+        @app.get("/api/reportes")
+        def reportes():
+            total = sum(r["total"] for r in estado["reservas"])
+            return jsonify(reservas=len(estado["reservas"]), ingresos=round(total, 2))
+
+    if activa(cfg, "exportacion"):
+        @app.get("/api/reportes/exportar")
+        def exportar():
+            salida = io.StringIO()
+            w = csv.writer(salida)
+            w.writerow(["id", "cliente", "servicio", "fecha", "total"])
+            for r in estado["reservas"]:
+                w.writerow([r["id"], r["cliente"], r["servicio"], r["fecha"], r["total"]])
+            return Response(salida.getvalue(), mimetype="text/csv",
+                            headers={"Content-Disposition": "attachment; filename=reservas.csv"})
 
     return app

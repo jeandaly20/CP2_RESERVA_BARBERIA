@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variante: [basica]
+        variante: [basica, premium]
     env:
       APP_VARIANT: ${{ matrix.variante }}
     steps:
@@ -70,7 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        variante: [basica]
+        variante: [basica, premium]
     steps:
       - name: Disparar deploy hook de Render
         env:
