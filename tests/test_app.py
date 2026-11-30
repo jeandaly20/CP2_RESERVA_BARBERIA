@@ -63,3 +63,13 @@ def test_validacion_rechaza_configuraciones_invalidas():
                                           "clientes": True, "exportacion": True, "reportes": False}}
     with pytest.raises(ConfiguracionInvalida):
         validar(exportar_sin_reportes, modelo)
+
+
+# 9. Interfaz web: cada variante muestra solo lo que tiene activo
+def test_pagina_principal_segun_variante(basica, premium):
+    html_basica = basica.get("/").get_data(as_text=True)
+    html_premium = premium.get("/").get_data(as_text=True)
+    assert "Disponible en el Plan Premium" in html_basica
+    assert "Descargar reservas.csv" not in html_basica
+    assert "Descargar reservas.csv" in html_premium
+    assert 'id="r-cupon"' in html_premium
