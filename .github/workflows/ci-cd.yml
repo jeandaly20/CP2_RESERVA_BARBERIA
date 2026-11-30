@@ -1,0 +1,84 @@
+name: CI-CD
+
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  # ---------------- INTEGRACIÓN CONTINUA ----------------
+  build-test:
+    name: Build y pruebas (${{ matrix.variante }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variante: [basica]
+    env:
+      APP_VARIANT: ${{ matrix.variante }}
+    steps:
+      - name: 1. Obtener el código fuente
+        uses: actions/checkout@v4
+
+      - name: 2. Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 3. Instalar dependencias
+        run: pip install -r requirements-dev.txt
+
+      - name: 4. Validar configuración de variantes (modelo de características)
+        run: python scripts/validar_config.py
+
+      - name: 5. Ejecutar pruebas automatizadas
+        shell: bash
+        run: |
+          mkdir -p reports
+          pytest -v --junitxml=reports/pruebas-${{ matrix.variante }}.xml | tee reports/pruebas-${{ matrix.variante }}.txt
+
+      - name: 6. Construir la variante
+        shell: bash
+        run: |
+          python -c "from wsgi import app; print('Variante construida:', app.config['VARIANTE']['nombre'])"
+          mkdir -p dist
+          echo "APP_VARIANT=${{ matrix.variante }}" > variante.env
+          zip -r dist/reservas-barberia-${{ matrix.variante }}.zip app config scripts wsgi.py requirements.txt variante.env
+
+      - name: 7. Publicar resultado de las pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas-${{ matrix.variante }}
+          path: reports/
+
+      - name: 8. Publicar artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: reservas-barberia-${{ matrix.variante }}
+          path: dist/reservas-barberia-${{ matrix.variante }}.zip
+
+  # ---------------- DESPLIEGUE CONTINUO ----------------
+  # Solo corre si TODAS las pruebas pasaron (needs) y el cambio llegó a main.
+  deploy:
+    name: Desplegar en Render (${{ matrix.variante }})
+    needs: build-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        variante: [basica]
+    steps:
+      - name: Disparar deploy hook de Render
+        env:
+          HOOK: ${{ matrix.variante == 'basica' && secrets.RENDER_HOOK_BASICA || secrets.RENDER_HOOK_PREMIUM }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Falta configurar el secret del deploy hook para ${{ matrix.variante }}"
+            exit 1
+          fi
+          curl -fsS -X POST "$HOOK"
+          echo "Despliegue de la variante ${{ matrix.variante }} solicitado a Render"
