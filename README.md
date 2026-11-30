@@ -56,3 +56,9 @@ y el cambio está en `main`**.
 | GET/POST | `/api/reservas` | Ambas (cupón solo aplica en Premium) |
 | GET | `/api/reportes` | Premium |
 | GET | `/api/reportes/exportar` | Premium |
+
+## Equipo
+
+| Integrante | Rol |
+|---|---|
+| Jean Carlos Suarez Acevedo | Líder / CI-CD |
