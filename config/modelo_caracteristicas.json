@@ -1,0 +1,8 @@
+{
+  "producto": "Sistema de Reservas de Barbería",
+  "obligatorias": ["login", "servicios", "reservas", "clientes"],
+  "opcionales": ["reportes", "descuentos", "exportacion"],
+  "requiere": {
+    "exportacion": ["reportes"]
+  }
+}
