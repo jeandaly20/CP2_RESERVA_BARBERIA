@@ -43,7 +43,17 @@ def test_basica_no_tiene_funciones_premium(basica):
     assert basica.get("/api/reportes/exportar").status_code == 404
 
 
-# 7. Validación automática del modelo de características
+# 7. Variabilidad: la variante premium SÍ tiene descuentos, reportes y exportación
+def test_premium_tiene_reportes_descuentos_y_exportacion(premium):
+    r = premium.post("/api/reservas", json={"cliente": "Ana", "servicio_id": 2,
+                                            "fecha": "2026-12-01 11:00", "cupon": "DESCUENTO10"})
+    assert r.get_json()["total"] == 6.3
+    assert premium.get("/api/reportes").get_json() == {"reservas": 1, "ingresos": 6.3}
+    csv = premium.get("/api/reportes/exportar")
+    assert csv.status_code == 200 and "Ana" in csv.get_data(as_text=True)
+
+
+# 8. Validación automática del modelo de características
 def test_validacion_rechaza_configuraciones_invalidas():
     modelo = cargar_modelo()
     sin_login = {"features": {"login": False, "servicios": True, "reservas": True, "clientes": True}}
