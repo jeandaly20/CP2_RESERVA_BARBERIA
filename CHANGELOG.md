@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.2.0]
+### Agregado
+- Interfaz web completa: inicio de sesión, servicios, clientes y reservas.
+- En Premium: cupón en el formulario, panel de reportes y botón de exportación.
+- En Básica: las funciones Premium aparecen bloqueadas.
+- Prueba de la página principal según la variante.
+
 ## [1.1.0]
 ### Agregado
 - Variante **Premium** (`config/variantes/premium.json`).

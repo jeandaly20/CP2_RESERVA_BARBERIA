@@ -2,25 +2,13 @@
 import csv
 import io
 
-from flask import Flask, Response, jsonify, render_template_string, request
+from flask import Flask, Response, jsonify, render_template, request
 
 from .datos import SERVICIOS, USUARIOS, nuevo_estado
 from .features import activa, cargar_variante
 from .precios import calcular_total
 
-__version__ = "1.1.0"
-
-PAGINA = """<!doctype html><html lang="es"><head><meta charset="utf-8">
-<title>{{ cfg.nombre }}</title>
-<style>body{font-family:Arial;max-width:720px;margin:40px auto;padding:0 16px}
-h1{color:#1f3b5b}.on{color:#0a7d32}.off{color:#b00020}li{margin:4px 0}</style></head>
-<body><h1>{{ cfg.nombre }}</h1><p>Versión {{ version }} - variante <b>{{ cfg.variante }}</b></p>
-<h2>Características</h2><ul>
-{% for f, v in cfg.features.items() %}<li class="{{ 'on' if v else 'off' }}">{{ '&#10004;'|safe if v else '&#10008;'|safe }} {{ f }}</li>{% endfor %}
-</ul><h2>Servicios</h2><ul>
-{% for s in servicios %}<li>{{ s.nombre }} - ${{ '%.2f'|format(s.precio) }}</li>{% endfor %}
-</ul></body></html>"""
-
+__version__ = "1.2.0"
 
 def create_app(variante=None):
     cfg = cargar_variante(variante)
@@ -30,7 +18,7 @@ def create_app(variante=None):
 
     @app.get("/")
     def inicio():
-        return render_template_string(PAGINA, cfg=cfg, version=__version__, servicios=SERVICIOS)
+        return render_template("index.html", cfg=cfg, features=cfg["features"], version=__version__)
 
     @app.get("/api/info")
     def info():

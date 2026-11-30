@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ cfg.nombre }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1419; --panel:#171e26; --panel2:#1f2832; --line:#2b3642;
+    --text:#e8e4dc; --muted:#9aa4ae; --gold:#c9a24b; --gold2:#e2c27a;
+    --ok:#3fb27f; --bad:#e0605a; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;font-size:15px}
+  a{color:var(--gold2)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141b22,#0f1419)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:"Playfair Display";font-weight:700;color:var(--gold)}
+  .brand h1{font-family:"Playfair Display";font-size:24px;margin:0;letter-spacing:.3px}
+  .brand small{color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+  .badge.premium{background:linear-gradient(90deg,#b8902f,#e2c27a);color:#1a1405}
+  .badge.basica{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+  .user{display:flex;gap:10px;align-items:center;color:var(--muted)}
+  .hero{padding:34px 0 10px}
+  .hero h2{font-family:"Playfair Display";font-size:32px;margin:0 0 6px}
+  .hero p{color:var(--muted);margin:0}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:1.1fr .9fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 14px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .card h3 .tag{margin-left:auto;font-size:11px;color:var(--gold2);border:1px solid #5a4a22;padding:2px 8px;border-radius:999px;font-weight:600}
+  section{margin:22px 0}
+  .serv{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+  .serv b{font-size:16px}
+  .serv .p{font-family:"Playfair Display";font-size:26px;color:var(--gold2)}
+  .serv span{color:var(--muted);font-size:13px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0f151b;color:var(--text);font:inherit}
+  input:focus,select:focus{outline:2px solid #5a4a22;border-color:var(--gold)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.row{grid-template-columns:1fr}}
+  button,.btn{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font:600 14px Inter,Arial;background:var(--gold);color:#1a1405;text-decoration:none;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+  button:hover,.btn:hover{background:var(--gold2)}
+  button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .full{width:100%;margin-top:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  td.r,th.r{text-align:right}
+  .empty{color:var(--muted);text-align:center;padding:18px}
+  .msg{margin-top:12px;font-size:14px;min-height:20px}
+  .msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .stat small{color:var(--muted)} .stat div{font-family:"Playfair Display";font-size:30px;color:var(--gold2);margin-top:4px}
+  .locked{position:relative;opacity:.75}
+  .locked .lockbox{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:26px 10px;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+  .lockbox .ic{font-size:26px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .chip.on{border-color:#2f6b52;color:#8fe0bb;background:#13251d}
+  .chip.off{border-color:#5a2a2a;color:#e9a3a0;background:#251515;text-decoration:line-through}
+  .login{max-width:420px;margin:60px auto}
+  .login h2{font-family:"Playfair Display";margin:0 0 6px}
+  .hint{font-size:12px;color:var(--muted);margin-top:10px}
+  footer{color:var(--muted);font-size:12px;padding:30px 0;border-top:1px solid var(--line);margin-top:30px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <div class="logo">JB</div>
+      <div>
+        <h1>{{ cfg.nombre }}</h1>
+        <small>Sistema de reservas · v{{ version }}</small>
+      </div>
+    </div>
+    <div class="user">
+      <span class="badge {{ cfg.variante }}">{{ 'Plan Premium' if cfg.variante == 'premium' else 'Plan Básico' }}</span>
+      <span id="usuario" class="hidden"></span>
+      <button id="salir" class="ghost hidden" type="button">Salir</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- LOGIN -->
+  <div id="vista-login" class="card login">
+    <h2>Iniciar sesión</h2>
+    <p style="color:var(--muted);margin:0 0 6px">Acceso del personal de la barbería.</p>
+    <form id="f-login">
+      <label for="l-user">Usuario</label>
+      <input id="l-user" autocomplete="username" required>
+      <label for="l-pass">Contraseña</label>
+      <input id="l-pass" type="password" autocomplete="current-password" required>
+      <button class="full" type="submit">Entrar</button>
+      <div id="m-login" class="msg"></div>
+      <div class="hint">Usuario de demostración: <b>admin</b> / <b>admin123</b></div>
+    </form>
+  </div>
+
+  <!-- APP -->
+  <div id="vista-app" class="hidden">
+    <div class="hero">
+      <h2>Agenda de la barbería</h2>
+      <p>Gestiona servicios, clientes y reservas.</p>
+      <div class="chips" style="margin-top:14px">
+        {% for f, v in cfg.features.items() %}<span class="chip {{ 'on' if v else 'off' }}">{{ f }}</span>{% endfor %}
+      </div>
+    </div>
+
+    <section>
+      <div class="grid g3" id="servicios"></div>
+    </section>
+
+    <section class="grid g2">
+      <div class="card">
+        <h3>✂️ Nueva reserva</h3>
+        <form id="f-reserva">
+          <div class="row">
+            <div><label for="r-cliente">Cliente</label><input id="r-cliente" list="lista-clientes" placeholder="Nombre del cliente" required></div>
+            <div><label for="r-servicio">Servicio</label><select id="r-servicio"></select></div>
+          </div>
+          <div class="row">
+            <div><label for="r-fecha">Fecha y hora</label><input id="r-fecha" type="datetime-local" required></div>
+            {% if features.descuentos %}
+            <div><label for="r-cupon">Cupón de descuento</label><input id="r-cupon" placeholder="Ej. DESCUENTO10"></div>
+            {% else %}
+            <div><label>Cupón de descuento</label><input disabled placeholder="🔒 Disponible en Premium"></div>
+            {% endif %}
+          </div>
+          <button class="full" type="submit">Reservar</button>
+          <div id="m-reserva" class="msg"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>👤 Clientes</h3>
+        <form id="f-cliente" class="row" style="grid-template-columns:1fr auto;align-items:end">
+          <div><label for="c-nombre">Nuevo cliente</label><input id="c-nombre" placeholder="Nombre" required></div>
+          <button type="submit">Agregar</button>
+        </form>
+        <datalist id="lista-clientes"></datalist>
+        <div id="m-cliente" class="msg"></div>
+        <table><thead><tr><th>#</th><th>Nombre</th></tr></thead><tbody id="t-clientes"></tbody></table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>📅 Reservas</h3>
+      <table>
+        <thead><tr><th>#</th><th>Cliente</th><th>Servicio</th><th>Fecha</th><th class="r">Total</th></tr></thead>
+        <tbody id="t-reservas"></tbody>
+      </table>
+    </section>
+
+    <section class="grid g2">
+      {% if features.reportes %}
+      <div class="card">
+        <h3>📊 Reportes <span class="tag">PREMIUM</span></h3>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div class="stat"><small>Reservas</small><div id="s-reservas">0</div></div>
+          <div class="stat"><small>Ingresos</small><div id="s-ingresos">$0.00</div></div>
+        </div>
+      </div>
+      {% else %}
+      <div class="card locked"><h3>📊 Reportes</h3><div class="lockbox"><span class="ic">🔒</span>Reportes de reservas e ingresos<br><b>Disponible en el Plan Premium</b></div></div>
+      {% endif %}
+
+      {% if features.exportacion %}
+      <div class="card">
+        <h3>⬇️ Exportar <span class="tag">PREMIUM</span></h3>
+        <p style="color:var(--muted);margin-top:0">Descarga todas las reservas en formato CSV para Excel.</p>
+        <a class="btn" href="/api/reportes/exportar">Descargar reservas.csv</a>
+      </div>
+      {% else %}
+      <div class="card locked"><h3>⬇️ Exportar</h3><div class="lockbox"><span class="ic">🔒</span>Exportación de reservas a CSV<br><b>Disponible en el Plan Premium</b></div></div>
+      {% endif %}
+    </section>
+  </div>
+
+  <footer>Componente Práctico 2 · Gestión de la Configuración de Software · variante <b>{{ cfg.variante }}</b> · una sola base de código</footer>
+</main>
+
+<script>
+const FEATURES = {{ features | tojson }};
+const $ = (id) => document.getElementById(id);
+const dinero = (n) => "$" + Number(n).toFixed(2);
+const msg = (id, texto, ok) => { const el = $(id); el.textContent = texto; el.className = "msg " + (ok ? "ok" : "bad"); };
+const api = async (url, opts = {}) => {
+  const r = await fetch(url, { headers: { "Content-Type": "application/json" }, ...opts });
+  const data = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, data };
+};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function mostrarApp(usuario) {
+  $("vista-login").classList.add("hidden");
+  $("vista-app").classList.remove("hidden");
+  $("usuario").textContent = "Hola, " + usuario;
+  $("usuario").classList.remove("hidden");
+  $("salir").classList.remove("hidden");
+  cargarTodo();
+}
+
+$("f-login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const usuario = $("l-user").value.trim();
+  const r = await api("/api/login", { method: "POST", body: JSON.stringify({ usuario, clave: $("l-pass").value }) });
+  if (r.ok) { try { sessionStorage.setItem("usuario", usuario); } catch (_) {} mostrarApp(usuario); }
+  else msg("m-login", r.data.error || "No se pudo iniciar sesión", false);
+});
+$("salir").addEventListener("click", () => { try { sessionStorage.removeItem("usuario"); } catch (_) {} location.reload(); });
+
+async function cargarServicios() {
+  const { data } = await api("/api/servicios");
+  $("servicios").innerHTML = data.map((s) => `<div class="serv"><b>${esc(s.nombre)}</b><div class="p">${dinero(s.precio)}</div><span>${s.duracion_min} minutos</span></div>`).join("");
+  $("r-servicio").innerHTML = data.map((s) => `<option value="${s.id}">${esc(s.nombre)} · ${dinero(s.precio)}</option>`).join("");
+}
+async function cargarClientes() {
+  const { data } = await api("/api/clientes");
+  $("t-clientes").innerHTML = data.length ? data.map((c) => `<tr><td>${c.id}</td><td>${esc(c.nombre)}</td></tr>`).join("") : `<tr><td colspan="2" class="empty">Sin clientes todavía</td></tr>`;
+  $("lista-clientes").innerHTML = data.map((c) => `<option value="${esc(c.nombre)}">`).join("");
+}
+async function cargarReservas() {
+  const { data } = await api("/api/reservas");
+  $("t-reservas").innerHTML = data.length ? data.map((r) => `<tr><td>${r.id}</td><td>${esc(r.cliente)}</td><td>${esc(r.servicio)}</td><td>${esc(r.fecha)}</td><td class="r">${dinero(r.total)}</td></tr>`).join("") : `<tr><td colspan="5" class="empty">No hay reservas</td></tr>`;
+}
+async function cargarReportes() {
+  if (!FEATURES.reportes) return;
+  const { data } = await api("/api/reportes");
+  $("s-reservas").textContent = data.reservas;
+  $("s-ingresos").textContent = dinero(data.ingresos);
+}
+function cargarTodo() { cargarServicios(); cargarClientes(); cargarReservas(); cargarReportes(); }
+
+$("f-cliente").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const r = await api("/api/clientes", { method: "POST", body: JSON.stringify({ nombre: $("c-nombre").value.trim() }) });
+  if (r.ok) { msg("m-cliente", "Cliente agregado", true); $("c-nombre").value = ""; cargarClientes(); }
+  else msg("m-cliente", r.data.error || "Error", false);
+});
+
+$("f-reserva").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const body = {
+    cliente: $("r-cliente").value.trim(),
+    servicio_id: Number($("r-servicio").value),
+    fecha: $("r-fecha").value.replace("T", " "),
+  };
+  if (FEATURES.descuentos && $("r-cupon") && $("r-cupon").value.trim()) body.cupon = $("r-cupon").value.trim();
+  const r = await api("/api/reservas", { method: "POST", body: JSON.stringify(body) });
+  if (r.ok) { msg("m-reserva", `Reserva #${r.data.id} confirmada · Total ${dinero(r.data.total)}`, true); e.target.reset(); cargarReservas(); cargarReportes(); }
+  else msg("m-reserva", r.data.error || "Error", false);
+});
+
+let guardado = null;
+try { guardado = sessionStorage.getItem("usuario"); } catch (_) {}
+if (guardado) mostrarApp(guardado);
+</script>
+</body>
+</html>
