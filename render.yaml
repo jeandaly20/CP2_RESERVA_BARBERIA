@@ -9,6 +9,7 @@ services:
     plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn wsgi:app
+    healthCheckPath: /api/info
     autoDeploy: false
     envVars:
       - key: APP_VARIANT
@@ -22,6 +23,8 @@ services:
     plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn wsgi:app
+    healthCheckPath: /api/info
+
     autoDeploy: false
     envVars:
       - key: APP_VARIANT
