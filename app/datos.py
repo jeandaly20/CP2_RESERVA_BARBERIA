@@ -7,8 +7,7 @@ SERVICIOS = [
 ]
 
 USUARIOS = {"admin": "admin123"}
-
-CUPONES = {"DESCUENTO10": 0.10, "ESTUDIANTE20": 0.20}
+CUPONES = {"DESCUENTO10": 0.10, "ESTUDIANTE20": 0.20, "BARBERIA15": 0.15}
 
 
 def nuevo_estado():
