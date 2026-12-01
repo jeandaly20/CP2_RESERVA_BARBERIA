@@ -73,3 +73,9 @@ def test_pagina_principal_segun_variante(basica, premium):
     assert "Descargar reservas.csv" not in html_basica
     assert "Descargar reservas.csv" in html_premium
     assert 'id="r-cupon"' in html_premium
+# 10. Un cupón que no existe no aplica descuento
+def test_cupon_invalido_no_descuenta(premium):
+    r = premium.post("/api/reservas", json={"cliente": "Pedro", "servicio_id": 1,
+                                            "fecha": "2026-12-05 09:30", "cupon": "FALSO"})
+    assert r.status_code == 201
+    assert r.get_json()["total"] == 5.0
